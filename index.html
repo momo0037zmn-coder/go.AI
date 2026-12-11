@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="يام — منصة ذكاء اصطناعي تعليمية: تحل واجباتك، تستلم الواجبات وتسليمها، وتصمم لك نماذج اختبارات جاهزة للطباعة." />
+  <title>يام | ذكاء يساعدك تتفوّق</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%2322d3a5'/><text y='72' x='50' text-anchor='middle' font-size='58' font-family='sans-serif' font-weight='bold' fill='%23070d1f'>ي</text></svg>" />
+</head>
+<body>
+
+  <!-- ===== الشريط العلوي ===== -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="logo" aria-label="يام — الصفحة الرئيسية">
+        <span class="logo-mark">ي</span>
+        <span class="logo-text">يام</span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#features">المميزات</a>
+        <a href="#assistant">المساعد</a>
+        <a href="#assignments">الواجبات</a>
+        <a href="#exams">نماذج الاختبارات</a>
+        <a href="#how">كيف يعمل</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="#assistant" class="btn btn-primary btn-sm">جرّب يام مجاناً</a>
+        <button class="nav-toggle" id="navToggle" aria-label="القائمة">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== الواجهة الرئيسية ===== -->
+  <section class="hero" id="home">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <div class="badge">✨ منصة ذكاء اصطناعي تعليمية بالعربي</div>
+        <h1>يام يحلّ واجباتك<br /><span class="gradient-text">ويصنع لك نماذج الاختبارات</span></h1>
+        <p class="hero-sub">
+          اسأل يام أي سؤال واحصل على حلٍّ مفصّل خطوة بخطوة، سلّم واستلم واجباتك من مكان واحد،
+          وصمّم نموذج اختبار جاهز للطباعة في ثوانٍ.
+        </p>
+        <div class="hero-cta">
+          <a href="#assistant" class="btn btn-primary">ابدأ مع المساعد 🚀</a>
+          <a href="#exams" class="btn btn-ghost">أنشئ نموذج اختبار</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><strong>3</strong><span>أدوات في مكان واحد</span></div>
+          <div class="stat"><strong>6</strong><span>مواد دراسية مدعومة</span></div>
+          <div class="stat"><strong>∞</strong><span>أسئلة واختبارات</span></div>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="float-card card-a">
+          <div class="fc-icon">📝</div>
+          <div><strong>سؤال الرياضيات</strong><span>٤٨ ÷ ٦ + ٣ × ٢ = ؟</span></div>
+        </div>
+        <div class="float-card card-b">
+          <div class="fc-icon">✅</div>
+          <div><strong>إجابة يام</strong><span>٨ + ٦ = ١٤ — الحل: ١٤</span></div>
+        </div>
+        <div class="float-card card-c">
+          <div class="fc-icon">🧪</div>
+          <div><strong>نموذج اختبار</strong><span>علوم — ٢٠ سؤالاً ✅</span></div>
+        </div>
+        <div class="hero-orb"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== المميزات ===== -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-tag">المميزات</span>
+        <h2>كل ما يحتاجه الطالب… ويخدم المعلّم</h2>
+        <p>ثلاث أدوات أساسية تعمل معاً لتوفّر وقتك وترفع درجاتك.</p>
+      </div>
+      <div class="features-grid">
+        <article class="feature-card reveal">
+          <div class="f-icon">🧮</div>
+          <h3>يحلّ الواجبات</h3>
+          <p>اكتب السؤال بأي صيغة — نص، رياضيات، أو مسألة معقّدة — ويام يعطيك الحل مفصّلاً مع الشرح خطوة بخطوة.</p>
+          <a href="#assistant" class="f-link">جرّب الحل الآن ←</a>
+        </article>
+        <article class="feature-card reveal">
+          <div class="f-icon">📦</div>
+          <h3>يأخذ ويعطي الواجبات</h3>
+          <p>المعلّم ينشئ الواجب ويوزّعه، الطالب يستلمه ويسلّمه إجابةً واحدة… ويام ينظّم كل شيء ويرفع الحالة تلقائياً.</p>
+          <a href="#assignments" class="f-link">افتح لوحة الواجبات ←</a>
+        </article>
+        <article class="feature-card reveal">
+          <div class="f-icon">🧪</div>
+          <h3>نماذج للاختبارات</h3>
+          <p>اختر المادة والمستوى وعدد الأسئلة، فيولّد يام نموذج اختبار كاملاً مع نموذج الإجابات وجاهز للطباعة.</p>
+          <a href="#exams" class="f-link">أنشئ نموذجاً ←</a>
+        </article>
+        <article class="feature-card reveal">
+          <div class="f-icon">📖</div>
+          <h3>شرح بدل الإجابة الجاهزة</h3>
+          <p>كل إجابة تأتي مع منهجية الحل والنتيجة النهائية، حتى تفهم الطريقة لا النتيجة فقط.</p>
+        </article>
+        <article class="feature-card reveal">
+          <div class="f-icon">🎯</div>
+          <h3>تصحيح وتقييم</h3>
+          <p>يام يراجع تسليمات الطلاب ويعطي درجاً وتعليقاً موجهاً للمعلّم قبل اعتماده.</p>
+        </article>
+        <article class="feature-card reveal">
+          <div class="f-icon">⚡</div>
+          <h3>جاهز فوراً</h3>
+          <p>بدون تسجيل وبدون انتظار — افتح الصفحة وابدأ مباشرة من أي جهاز أو هاتف.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== المساعد (الدردشة) ===== -->
+  <section class="section section-alt" id="assistant">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-tag">المساعد الذكي</span>
+        <h2>اسأل يام… واحصل على الحل فوراً</h2>
+        <p>مساعد دردشة يفهم الأسئلة النصية والحسابية ويجيب بالعربي الواضح.</p>
+      </div>
+
+      <div class="chat-app reveal" id="chatApp">
+        <div class="chat-header">
+          <div class="chat-avatar">ي</div>
+          <div class="chat-title">
+            <strong>يام — المساعد الذكي</strong>
+            <span class="chat-status"><i></i> متصل الآن</span>
+          </div>
+          <span class="chat-tag">وضع تجريبي</span>
+          <button class="chat-clear" id="chatClear" title="مسح المحادثة">🗑</button>
+        </div>
+
+        <div class="chat-messages" id="chatMessages">
+          <div class="msg bot">
+            <div class="msg-avatar">ي</div>
+            <div class="msg-bubble">
+              أهلاً بك! أنا <strong>يام</strong> 👋<br />
+              اسألني عن أي واجب — رياضيات، علوم، لغة… أو اطلب مني توليد نموذج اختبار.
+              <div class="quick-chips">
+                <button class="chip" data-q="٤٨ ÷ 6 + 3 × 2">حل: ٤٨÷٦+٣×٢</button>
+                <button class="chip" data-q="ما هي الدورة المائية؟">ما الدورة المائية؟</button>
+                <button class="chip" data-q="اشرح لي قانون الجاذبية">اشرح قانون الجاذبية</button>
+                <button class="chip" data-q="ساعدني في واجب اللغة العربية">مساعدة في واجب العربية</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <form class="chat-input" id="chatForm">
+          <textarea id="chatText" rows="1" placeholder="اكتب سؤالك هنا… مثال: 25 × 4 + 10" aria-label="اكتب سؤالك"></textarea>
+          <button type="submit" class="send-btn" aria-label="إرسال">➤</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== الواجبات ===== -->
+  <section class="section" id="assignments">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-tag">الواجبات</span>
+        <h2>يأخذ واجباتك… ويعطيك إياها مصحّحة</h2>
+        <p>لوحة متكاملة للطالب والمعلّم: إنشاء، استلام، تسليم، تصحيح — كلها في مكان واحد.</p>
+      </div>
+
+      <div class="board reveal">
+        <div class="board-tabs" role="tablist">
+          <button class="board-tab active" data-tab="student" role="tab">👨‍🎓 وضع الطالب</button>
+          <button class="board-tab" data-tab="teacher" role="tab">👩‍🏫 وضع المعلّم</button>
+        </div>
+
+        <!-- وضع الطالب -->
+        <div class="board-panel active" id="panel-student">
+          <div class="board-toolbar">
+            <h3>واجباتي</h3>
+            <div class="filter-chips" id="studentFilters">
+              <button class="chip active" data-filter="all">الكل</button>
+              <button class="chip" data-filter="assigned">مستلمة</button>
+              <button class="chip" data-filter="submitted">مُسلّمة</button>
+              <button class="chip" data-filter="graded">مصحّحة</button>
+            </div>
+          </div>
+          <div class="assign-list" id="studentList"></div>
+        </div>
+
+        <!-- وضع المعلّم -->
+        <div class="board-panel" id="panel-teacher">
+          <div class="teacher-grid">
+            <form class="card-form" id="assignForm">
+              <h3>➕ واجب جديد</h3>
+              <label>عنوان الواجب<input type="text" id="aTitle" required placeholder="مثال: تمارين الفصل الثالث" /></label>
+              <div class="form-row">
+                <label>المادة
+                  <select id="aSubject">
+                    <option>رياضيات</option><option>علوم</option><option>لغة عربية</option>
+                    <option>لغة إنجليزية</option><option>دراسات إسلامية</option><option>اجتماعيات</option>
+                  </select>
+                </label>
+                <label>الموعد النهائي<input type="date" id="aDue" required /></label>
+              </div>
+              <label>تعليمات الواجب<textarea id="aDesc" rows="3" placeholder="اكتب تفاصيل الواجب ومتطلباته…"></textarea></label>
+              <button class="btn btn-primary" type="submit">نشر الواجب للطلاب</button>
+            </form>
+
+            <div class="submissions">
+              <h3>📥 التسليمات الواردة</h3>
+              <div id="teacherList" class="assign-list compact"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== نماذج الاختبارات ===== -->
+  <section class="section section-alt" id="exams">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-tag">مولّد النماذج</span>
+        <h2>صمّم نموذج اختبار في ثوانٍ</h2>
+        <p>اختر المادة والمستوى وعدد الأسئلة… ويام يجهّز لك ورقة اختبار كاملة مع نموذج الإجابات.</p>
+      </div>
+
+      <div class="exam-builder reveal">
+        <form class="exam-form card-form" id="examForm">
+          <h3>⚙️ إعدادات النموذج</h3>
+          <div class="form-row">
+            <label>المادة
+              <select id="eSubject">
+                <option value="math">رياضيات</option>
+                <option value="science">علوم</option>
+                <option value="arabic">لغة عربية</option>
+                <option value="english">لغة إنجليزية</option>
+                <option value="islamic">دراسات إسلامية</option>
+                <option value="social">اجتماعيات</option>
+              </select>
+            </label>
+            <label>المستوى
+              <select id="eLevel">
+                <option value="easy">أساسي (سهل)</option>
+                <option value="medium" selected>متوسط</option>
+                <option value="hard">متقدم (صعب)</option>
+              </select>
+            </label>
+          </div>
+          <div class="form-row">
+            <label>عدد الأسئلة
+              <input type="number" id="eCount" min="3" max="30" value="10" />
+            </label>
+            <label>نوع الأسئلة
+              <select id="eType">
+                <option value="mcq">اختيار من متعدد</option>
+                <option value="tf">صح / خطأ</option>
+                <option value="mixed">مختلط</option>
+              </select>
+            </label>
+          </div>
+          <label>عنوان الاختبار (اختياري)<input type="text" id="eTitle" placeholder="مثال: اختبار منتصف الفصل — علوم" /></label>
+          <div class="exam-actions">
+            <button class="btn btn-primary" type="submit">✨ توليد النموذج</button>
+            <button class="btn btn-ghost" type="button" id="btnPrint" disabled>🖨 طباعة</button>
+          </div>
+        </form>
+
+        <div class="exam-preview" id="examPreview">
+          <div class="exam-empty">
+            <div class="empty-icon">📝</div>
+            <p>لم يتم إنشاء نموذج بعد<br /><span>اضبط الإعدادات واضغط «توليد النموذج»</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== كيف يعمل ===== -->
+  <section class="section" id="how">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-tag">كيف يعمل</span>
+        <h2>ثلاث خطوات وتفوّق</h2>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><span class="step-num">١</span><h3>اكتب سؤالك</h3><p>صوّر السؤال أو اكتبه في المساعد، أو أنشئ واجباً من لوحة الواجبات.</p></div>
+        <div class="step reveal"><span class="step-num">٢</span><h3>يام يعالج</h3><p>يفهم السؤال ويحلّه بالخطوات مع شرح مبسّط يناسب مستواك الدراسي.</p></div>
+        <div class="step reveal"><span class="step-num">٣</span><h3>سلّم وتفوّق</h3><p>انسخ الحل في واجبك، أو اطبع نموذج الاختبار ودرّب نفسك قبل الاختبار الحقيقي.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== الدعوة للبدء ===== -->
+  <section class="cta-band">
+    <div class="container cta-inner reveal">
+      <h2>جاهز تبدأ مع يام؟</h2>
+      <p>افتح المساعد واسأل أول سؤال — بدون تسجيل وبدون تثبيت.</p>
+      <a href="#assistant" class="btn btn-light">ابدأ الآن مجاناً</a>
+    </div>
+  </section>
+
+  <!-- ===== التذييل ===== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="#home" class="logo"><span class="logo-mark">ي</span><span class="logo-text">يام</span></a>
+        <p>منصة ذكاء اصطناعي تعليمية: حل الواجبات، استلامها وتسليمها، ونماذج الاختبارات.</p>
+      </div>
+      <div class="footer-col">
+        <h4>الأقسام</h4>
+        <a href="#features">المميزات</a>
+        <a href="#assistant">المساعد</a>
+        <a href="#assignments">الواجبات</a>
+        <a href="#exams">نماذج الاختبارات</a>
+      </div>
+      <div class="footer-col">
+        <h4>للمعلّم</h4>
+        <a href="#assignments">إنشاء واجب</a>
+        <a href="#assignments">مراجعة التسليمات</a>
+        <a href="#exams">توليد اختبار</a>
+      </div>
+      <div class="footer-col">
+        <h4>تواصل</h4>
+        <a href="#">البريد: hello@yam.sa</a>
+        <a href="#">المدعوم: الرياض — المملكة العربية السعودية</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">© <span id="year"></span> يام — كل الحقوق محفوظة. صُنع بـ❤️ للطلاب العرب.</div>
+    </div>
+  </footer>
+
+  <!-- نافذة التسليم -->
+  <div class="modal-overlay" id="submitModal" hidden>
+    <div class="modal">
+      <button class="modal-close" id="modalClose" aria-label="إغلاق">✕</button>
+      <h3 id="modalTitle">تسليم الواجب</h3>
+      <p class="modal-sub" id="modalSub"></p>
+      <label id="submitLabel">إجابتك / رابط ملفك<textarea id="submitText" rows="5" placeholder="اكتب إجابتك هنا أو الصق رابط الملف (Google Drive…)"></textarea></label>
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="modalSubmit">تسليم الواجب ✅</button>
+        <button class="btn btn-ghost" id="modalCancel">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- التنبيهات -->
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="assets/questions.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
