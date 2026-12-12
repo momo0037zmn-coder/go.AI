@@ -377,8 +377,8 @@ select { appearance: none; background-image: linear-gradient(45deg, transparent 
 
 /* ---------- النماذج ---------- */
 .exam-builder { display: grid; grid-template-columns: 380px 1fr; gap: 1.5rem; align-items: start; }
-.exam-actions { display: flex; gap: 0.7rem; margin-top: 0.4rem; }
-.exam-actions .btn { flex: 1; }
+.exam-actions { display: flex; gap: 0.7rem; margin-top: 0.4rem; flex-wrap: wrap; }
+.exam-actions .btn { flex: 1; min-width: 110px; }
 .exam-preview {
   background: #f6f8ff; color: #14203f;
   border-radius: 18px; min-height: 480px;
@@ -469,6 +469,29 @@ select { appearance: none; background-image: linear-gradient(45deg, transparent 
 }
 .ep-write:focus { background-color: #f4f7ff; box-shadow: inset 0 0 0 2px #c3cae4; }
 .ep-write:empty::before { content: attr(data-ph); color: #a7b0d0; pointer-events: none; }
+
+/* تمييز الإجابة الصحيحة على الورقة */
+.ep-opts div.opt-correct {
+  background: rgba(16, 185, 129, 0.16);
+  border: 1.5px solid #10b981;
+  color: #067a55;
+  font-weight: 800;
+  border-radius: 8px;
+  padding: 0.08rem 0.5rem;
+}
+.ep-model {
+  margin-top: 0.5rem;
+  padding: 0.4rem 0.75rem;
+  background: #eafaf3;
+  border: 1px dashed #34d399;
+  color: #0a7a56;
+  border-radius: 8px;
+  font-size: 0.87rem;
+  font-weight: 600;
+}
+.ak-item .ak-ok { color: #0e9f6e; font-weight: 900; }
+.ak-item .ak-letter { color: #2f43c9; background: #e8ecff; border-radius: 6px; padding: 0 0.35rem; }
+.ak-item .ak-num { color: #2f43c9; }
 
 /* ---------- الخطوات ---------- */
 .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }

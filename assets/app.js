@@ -371,6 +371,24 @@
   const TYPE_NAMES = { mcq: "اختيار من متعدد", tf: "صح / خطأ", draw: "رسم", essay: "كتابة (مقالي)", mixed: "أسئلة مختلطة" };
 
   let currentExam = null;
+  let answersShown = false;
+
+  const OPTION_LETTERS = ["أ", "ب", "ج", "د", "هـ"];
+
+  function syncAnsBtn() {
+    const btn = $("#btnToggleAns");
+    btn.disabled = !currentExam;
+    btn.textContent = answersShown ? "🙈 إخفاء الإجابة" : "👁 إظهار الإجابة";
+    btn.classList.toggle("btn-primary", answersShown);
+    btn.classList.toggle("btn-ghost", !answersShown);
+  }
+
+  $("#btnToggleAns").addEventListener("click", () => {
+    if (!currentExam) return;
+    answersShown = !answersShown;
+    syncAnsBtn();
+    renderExam();
+  });
 
   $("#examForm").addEventListener("submit", (e) => {
     e.preventDefault();
@@ -385,8 +403,10 @@
       subject, level, type, count: questions.length, questions,
       title: $("#eTitle").value.trim() || `اختبار ${SUBJECT_NAMES[subject]} — ${LEVEL_NAMES[level]}`,
     };
+    answersShown = false;
     renderExam();
     $("#btnPrint").disabled = false;
+    syncAnsBtn();
     toast(`تم توليد نموذج من ${questions.length} سؤالاً 🎉`);
     setTimeout(() => $("#examPreview").scrollIntoView({ behavior: "smooth", block: "start" }), 150);
   });
@@ -399,21 +419,26 @@
     const qHTML = ex.questions.map((q, i) => {
       let body;
       if (q.type === "tf") {
-        body = `<div class="ep-opts"><div>☐ صح</div><div>☐ خطأ</div></div>`;
+        body = `<div class="ep-opts">${["صح", "خطأ"].map((lab, j) => {
+          const correct = answersShown && j === q.chosen;
+          return `<div class="${correct ? "opt-correct" : ""}">☐ ${lab}${correct ? " ✓" : ""}</div>`;
+        }).join("")}</div>`;
       } else if (q.type === "draw") {
         body = `
           <div class="ep-draw">
             <div class="draw-bar"><span>✏️ مكان الرسم</span><button type="button" class="draw-clear" title="مسح الرسم">🧹 مسح</button></div>
             <canvas class="draw-canvas" aria-label="منطقة الرسم"></canvas>
-          </div>`;
+          </div>${answersShown ? `<div class="ep-model">💡 نموذج: ${escapeHTML(String(q.answer))}</div>` : ""}`;
       } else if (q.type === "essay") {
         body = `
           <div class="ep-write-wrap">
             <div class="ep-write" contenteditable="true" spellcheck="false" data-ph="اكتب إجابتك هنا…"></div>
-          </div>`;
+          </div>${answersShown ? `<div class="ep-model">💡 نموذج: ${escapeHTML(String(q.answer))}</div>` : ""}`;
       } else {
-        const letters = ["أ", "ب", "ج", "د"];
-        body = `<div class="ep-opts">${q.options.map((o, j) => `<div>${letters[j] || "هـ"}) ${escapeHTML(String(o))}</div>`).join("")}</div>`;
+        body = `<div class="ep-opts">${q.options.map((o, j) => {
+          const correct = answersShown && j === q.chosen;
+          return `<div class="${correct ? "opt-correct" : ""}">${OPTION_LETTERS[j] || "هـ"}) ${escapeHTML(String(o))}${correct ? " ✓" : ""}</div>`;
+        }).join("")}</div>`;
       }
       return `
         <div class="ep-q">
@@ -423,8 +448,15 @@
     }).join("");
 
     const keyHTML = ex.questions.map((q, i) => {
-      const isModel = q.type === "draw" || q.type === "essay";
-      return `<div><strong>${i + 1}.</strong> ${isModel ? "<em>نموذج:</em> " : ""}${escapeHTML(String(q.answer))}</div>`;
+      let ans;
+      if (q.type === "mcq") {
+        ans = `<span class="ak-ok">✓</span> <strong class="ak-letter">(${OPTION_LETTERS[q.chosen] || "؟"})</strong> ${escapeHTML(String(q.answer))}`;
+      } else if (q.type === "draw" || q.type === "essay") {
+        ans = `<span class="ak-ok">✓</span> <em>نموذج:</em> ${escapeHTML(String(q.answer))}`;
+      } else {
+        ans = `<span class="ak-ok">✓</span> ${escapeHTML(String(q.answer))}`;
+      }
+      return `<div class="ak-item"><strong class="ak-num">${i + 1}.</strong> ${ans}</div>`;
     }).join("");
 
     $("#examPreview").innerHTML = `
