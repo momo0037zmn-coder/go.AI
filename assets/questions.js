@@ -183,48 +183,188 @@
     return mcqForm(item);
   }
 
+  /* ---------- بنوك أسئلة الرسم ---------- */
+  const DRAW_BANK = {
+    science: [
+      { text: "ارسم مخططًا مبسّطًا للخلية وسمّ ثلاثة أجزاء رئيسية فيها.", model: "مخطط صحيح مع تسمية: نواة، سيتوبلازم، غشاء (أو جدار خلوي)." },
+      { text: "ارسم سلسلة غذائية من ثلاث درجات وسمّ دور كل عضو.", model: "مثل: عشب ← أرنب ← ثعلب، مع تسمية منتج/مستهلك." },
+      { text: "ارسم مراحل الدورة المائية مرتّبة وسمّ اسم كل مرحلة.", model: "تبخّر ← تكاثف ← هطول مع اتجاه الأسهم." },
+      { text: "ارسم شكل القلب وسهمًا يوضّح اتجاه تدفّق الدم.", model: "شكل مقبول مع سهم من الأذين إلى البطين." },
+      { text: "ارسم شمسًا وكرة أرضيًا وسهمًا يوضّح سبب الليل والنهار.", model: "دوران الأرض حول محورها مع تسمية محور الدوران." },
+    ],
+    arabic: [
+      { text: "اكتب جملةً اسميةً ثم ارسم رسمًا توضيحيًا يعبّر عن معناها.", model: "جملة صحيحة + رسم مرتبط بالمعنى." },
+      { text: "ارسم جدولًا ثنائيًا يوضّح الفرق بين الطبق والجناس مع مثال لكلٍّ.", model: "جدول منظّم بمثال صحيح لكل نوع." },
+      { text: "ارسم شكلًا يوضّح معنى «العلمُ نورٌ» بأسلوبك.", model: "رسم رمزي مناسب مع تسمية بسيطة." },
+      { text: "ارسم جدول تصريف للفعل «كَتَبَ» (ماضٍ – مضارع – أمر).", model: "كتب / يكتب / اكتب داخل جدول." },
+    ],
+    english: [
+      { text: "Draw your family and label three members in English.", model: "Drawing with correct labels: father, mother, brother/sister…" },
+      { text: "Draw a clock showing 7:30 and write the time in English.", model: "Correct hands + “seven thirty” or “half past seven”." },
+      { text: "Draw symbols for sunny, rainy and snowy weather and label them.", model: "Three symbols, correctly labeled." },
+      { text: "Draw your classroom and label four objects in English.", model: "Objects like door, window, desk, board — correctly labeled." },
+    ],
+    islamic: [
+      { text: "ارسم واجبات الوضوء بالترتيب وسمّ كل خطوة.", model: "خطوات مرقّمة تبدأ بغسل الوجه وتنتهي بالمسح على الرجلين." },
+      { text: "ارسم مخططًا يوضّح أركان الإسلام الخمسة.", model: "خمسة فروع معنونة صحيحة." },
+      { text: "ارسم الكعبة المشرّفة وحولها طائفين وسمّ الطواف.", model: "رسم مناسب مع تسمية الطواف والصفا والمروة." },
+      { text: "ارسم جدولًا لمواقيت الصلاة الخمسة وسمّ كل صلاة.", model: "الفجر، الظهر، العصر، المغرب، العشاء." },
+    ],
+    social: [
+      { text: "ارسم خريطة المملكة العربية السعودية وحدّد فيها موقع العاصمة الرياض.", model: "خريطة مقبولة + نقطة معقولة في الوسط مع تسمية." },
+      { text: "ارسم مخططًا دائريًا لقارات العالم الخمس وسمّها.", model: "خمس قارات معنونة بشكل صحيح." },
+      { text: "ارسم ثلاث درجات تضاريس: سهل، تل، جبل — وسمّ كلًّا منها.", model: "ثلاثة أشكال مرسومة ومسمّاة." },
+      { text: "ارسم علم المملكة واكتب تحته شعارها.", model: "الشعار: لا إله إلا الله محمد رسول الله + الله أكبر." },
+    ],
+  };
+
+  /* ---------- بنوك أسئلة الكتابة (مقالي) ---------- */
+  const ESSAY_BANK = {
+    math: [
+      { text: "اشرح بأسلوبك الفرق بين الجمع والضرب، مع مثال واقعي لكل منهما.", model: "شرح صحيح + مثال مثل: 7+3=10 و 3×4=12." },
+      { text: "اكتب ثلاث خطوات تتحقق بها من صحة ناتج مسألة رياضية.", model: "ثلاث خطوات مثل: إعادة الحساب، تقدير النطاق، الحل بالطريقة العكسية." },
+      { text: "اكتب فقرة قصيرة توضّح فيها كيف تستخدم الرياضيات في حياتك اليومية.", model: "فقرة مترابطة فيها مثال من التسوق أو الطبخ أو المسافات." },
+    ],
+    science: [
+      { text: "اشرح بأسلوبك كيف تصنع النباتات غذاءها.", model: "البناء الضوئي: ماء + ثاني أكسيد الكربون + ضوء → غذاء + أكسجين." },
+      { text: "فسّر حدوث الليل والنهار بإيجاز.", model: "دوران الأرض حول محورها كل 24 ساعة." },
+      { text: "اشرح فائدة الجهاز المناعي مع مثال.", model: "يقاوم الممرضات مثل فيروس الزكام ويجعل الجسم أقوى." },
+      { text: "كيف ينتقل الدم من القلب إلى أجزاء الجسم؟ اشرح باختصار.", model: "الشرايين تنقله من البطين إلى أنحاء الجسم ثم تعيده الأوردة." },
+    ],
+    arabic: [
+      { text: "اكتب فقرة من خمسة أسطر عن أهمية القراءة في حياة الطالب.", model: "فقرة مترابطة: مقدمة، عرض، خاتمة." },
+      { text: "اشرح الفرق بين الطبق والجناس مع مثال لكل منهما.", model: "الطبق: جمع بين المعنى وضدّه. الجناس: تشابه لفظي بين كلمتين مختلفتين." },
+      { text: "اشرح بخطوات كيف تعرّب اسمًا منصوبًا في جملة، مع مثال.", model: "تحديد الموقع ثم العامل ثم نوع الإعراب + مثال صحيح." },
+      { text: "اكتب إجابة سؤال: ما فائدة الاجتهاد في دراسة اللغة؟", model: "إجابة مترابطة تذكر الفوائد مثل الدقة والبلاغة." },
+    ],
+    english: [
+      { text: "Write six sentences about your daily routine.", model: "Six grammatically correct sentences with suitable tense." },
+      { text: "Write a short paragraph about your best friend.", model: "4–5 correct sentences describing appearance/personality." },
+      { text: "Explain the difference between “a” and “an” with examples.", model: "a + consonant sound, an + vowel sound, with examples." },
+      { text: "Write five sentences about what you did last weekend.", model: "Five correct past-simple sentences." },
+    ],
+    islamic: [
+      { text: "اشرح بأسلوبك فضل صلاة الفجر.", model: "إجابة مترابطة تذكر أنها مشهودة وفضل السكينة والقبول." },
+      { text: "ما الفرق بين الزكاة والصدقة؟ اشرح مع مثال.", model: "الزكاة: فرض بمقدار محدد في المال. الصدقة: تطوّع بحسب الاستطاعة." },
+      { text: "اكتب فقرة عن أهمية الصلاة في حياة المسلم.", model: "فقرة تربط الصلاة بذكر الله والسكينة وانتظام اليوم." },
+      { text: "لماذا نأمر بالصلاة في أوقاتها؟ فسّر بإيجاز.", model: "لأجل الطاعة والانتظام وذكر الله في جماعة المسلمين." },
+    ],
+    social: [
+      { text: "اشرح أهمية الموقع الجغرافي للمملكة العربية السعودية.", model: "موقع بين قارتين، قرب الممرات البحرية، ووقوع الحرمين الشريفين." },
+      { text: "اكتب فقرة عن دور المملكة في العالم الإسلامي.", model: "خدمة الحرمين، الدبلوماسية الإسلامية، الدعوة إلى السلام." },
+      { text: "لماذا تُعدّ دراسة الجغرافيا مهمة لفهم المجتمعات؟", model: "لأنها تفسّر أثر المناخ والموارد على حياة الناس وأنشطتهم." },
+      { text: "صف باختصار مناخ المملكة في فصلي الربيع والخريف.", model: "اعتدال نسبي في أغلب المناطق مع اختلاف حسب المنطقة." },
+    ],
+  };
+
+  /* ---------- مولّدات الرسم والكتابة للرياضيات ---------- */
+  function mathDrawQuestion(level) {
+    const kinds = level === "easy" ? ["line", "square", "circle"]
+      : level === "medium" ? ["line", "rect", "square", "fraction", "circle"]
+      : ["rect", "tri", "circle", "fraction"];
+    const kind = pick(kinds);
+    if (kind === "line") {
+      const y = pick([10, 20, 50, 100]);
+      const x = rand(1, y - 1);
+      return { text: `ارسم خطًا للأعداد وحدّد عليه العدد ${x} على مقياس من 0 إلى ${y}.`, type: "draw", answer: `نقطة في الموضع الصحيح (${x} من ${y}).`, lines: 0 };
+    }
+    if (kind === "square") {
+      const s = rand(3, 12);
+      return { text: `ارسم مربعًا طول ضلعه ${s} سم واكتب مساحته تحت الشكل.`, type: "draw", answer: `${s * s} سم²`, lines: 0 };
+    }
+    if (kind === "rect") {
+      const l = rand(5, 20), w = rand(3, 12);
+      return { text: `ارسم مستطيلاً طوله ${l} سم وعرضه ${w} سم، ثم اكتب محيطه.`, type: "draw", answer: `${2 * (l + w)} سم`, lines: 0 };
+    }
+    if (kind === "fraction") {
+      const d = pick([4, 6, 8]);
+      return { text: `ارسم دائرة وقسّمها إلى ${d} أجزاء متساوية وظلّل جزأين.`, type: "draw", answer: `الظلالة = 2/${d}`, lines: 0 };
+    }
+    if (kind === "tri") {
+      const t = pick([[3, 4, 5], [6, 8, 10], [5, 12, 13]]);
+      return { text: `ارسم مثلثًا قائمًا ضلعاه القائمان ${t[0]} و${t[1]} سم، واكتب طول الوتر.`, type: "draw", answer: `${t[2]} سم`, lines: 0 };
+    }
+    const r = rand(3, 10);
+    return { text: `ارسم دائرة نصف قطرها ${r} سم، وسمّ مركزها ونصف قطرها.`, type: "draw", answer: `تسمية صحيحة: نصف القطر = ${r} سم.`, lines: 0 };
+  }
+
+  function mathEssayQuestion(level) {
+    if (level !== "easy" && Math.random() < 0.55) {
+      const a = rand(2, 6), s = rand(2, 10), b = rand(1, 9);
+      const c = a * s + b;
+      return { text: `اشرح خطوات حل المعادلة: ${a}س + ${b} = ${c}، ثم اكتب قيمة س.`, type: "essay", answer: `س = ${s} (اطرح ${b} من الطرفين ثم اقسم على ${a}).`, lines: 4 };
+    }
+    const it = pick(ESSAY_BANK.math);
+    return { text: it.text, type: "essay", answer: it.model, lines: 4 };
+  }
+
+  function drawFromBank(subject) {
+    const pool = DRAW_BANK[subject] || DRAW_BANK.science;
+    const it = pick(pool);
+    return { text: it.text, type: "draw", answer: it.model, lines: 0 };
+  }
+  function essayFromBank(subject) {
+    const pool = ESSAY_BANK[subject] || ESSAY_BANK.science;
+    const it = pick(pool);
+    return { text: it.text, type: "essay", answer: it.model, lines: 4 };
+  }
+
+  /* ---------- تجميع سؤال الرياضيات حسب النوع ---------- */
+  function mathForm(mq, t) {
+    if (t === "tf") {
+      const truth = Math.random() < 0.5;
+      return {
+        text: `صح أم خطأ؟ «الناتج الصحيح للمسألة: ${mq.q} هو ${truth ? mq.a : mq.a + 1}»`,
+        type: "tf",
+        answer: truth ? "صح" : "خطأ",
+        options: ["صح", "خطأ"],
+        chosen: truth ? 0 : 1,
+        exp: `الناتج الصحيح: ${mq.q} = ${mq.a}${mq.unit}`,
+      };
+    }
+    const opts4 = new Set([mq.a]);
+    let guard = 0;
+    while (opts4.size < 4 && guard < 40) {
+      const delta = rand(1, Math.max(4, Math.round(Math.abs(mq.a) * 0.3) + 2));
+      opts4.add(Math.random() < 0.5 ? mq.a + delta : mq.a - delta);
+      guard++;
+    }
+    const arr = Array.from(opts4).sort(() => Math.random() - 0.5);
+    return {
+      text: `احسب: ${mq.q}`,
+      type: "mcq",
+      options: arr.map((n) => `${n}${mq.unit}`),
+      chosen: arr.indexOf(mq.a),
+      answer: `${mq.a}${mq.unit}`,
+      exp: `الحل: ${mq.q} = ${mq.a}${mq.unit}`,
+    };
+  }
+
+  function questionOfType(subject, level, t) {
+    if (subject === "math") {
+      if (t === "draw") return mathDrawQuestion(level);
+      if (t === "essay") return mathEssayQuestion(level);
+      return mathForm(makeMathQuestion(level, t), t);
+    }
+    if (t === "draw") return drawFromBank(subject);
+    if (t === "essay") return essayFromBank(subject);
+    return bankQuestion(subject, t);
+  }
+
   function buildExam(opts) {
     const { subject, level, count, type } = opts;
     const questions = [];
-    if (subject === "math") {
-      for (let i = 0; i < count; i++) {
-        const mq = makeMathQuestion(level, type);
-        if (type === "tf") {
-          const truth = Math.random() < 0.5;
-          questions.push({
-            text: `صح أم خطأ؟ «الناتج الصحيح للمسألة: ${mq.q} هو ${truth ? mq.a : mq.a + 1}»`,
-            type: "tf",
-            answer: truth ? "صح" : "خطأ",
-            options: ["صح", "خطأ"],
-            chosen: truth ? 0 : 1,
-            exp: `الناتج الصحيح: ${mq.q} = ${mq.a}${mq.unit}`,
-          });
-        } else {
-          const opts4 = new Set([mq.a]);
-          while (opts4.size < 4) {
-            const delta = rand(1, Math.max(4, Math.round(Math.abs(mq.a) * 0.3) + 2));
-            opts4.add(Math.random() < 0.5 ? mq.a + delta : mq.a - delta);
-          }
-          const arr = Array.from(opts4).sort(() => Math.random() - 0.5);
-          questions.push({
-            text: `احسب: ${mq.q}`,
-            type: "mcq",
-            options: arr.map((n) => `${n}${mq.unit}`),
-            chosen: arr.indexOf(mq.a),
-            answer: `${mq.a}${mq.unit}`,
-            exp: `الحل: ${mq.q} = ${mq.a}${mq.unit}`,
-          });
-        }
+    const used = new Set();
+    for (let i = 0; i < count; i++) {
+      const t = type === "mixed" ? pick(["mcq", "tf", "draw", "essay"]) : type;
+      let q = questionOfType(subject, level, t);
+      let guard = 0;
+      while (used.has(q.text) && guard < 30) {
+        q = questionOfType(subject, level, t);
+        guard++;
       }
-    } else {
-      const used = new Set();
-      for (let i = 0; i < count; i++) {
-        let q = bankQuestion(subject, type);
-        let guard = 0;
-        while (used.has(q.text) && guard < 30) { q = bankQuestion(subject, type); guard++; }
-        used.add(q.text);
-        questions.push(q);
-      }
+      used.add(q.text);
+      questions.push(q);
     }
     return questions;
   }

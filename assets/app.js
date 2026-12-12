@@ -368,7 +368,7 @@
     english: "لغة إنجليزية", islamic: "دراسات إسلامية", social: "اجتماعيات",
   };
   const LEVEL_NAMES = { easy: "مستوى أساسي", medium: "مستوى متوسط", hard: "مستوى متقدم" };
-  const TYPE_NAMES = { mcq: "اختيار من متعدد", tf: "صح / خطأ", mixed: "أسئلة مختلطة" };
+  const TYPE_NAMES = { mcq: "اختيار من متعدد", tf: "صح / خطأ", draw: "رسم", essay: "كتابة (مقالي)", mixed: "أسئلة مختلطة" };
 
   let currentExam = null;
 
@@ -400,6 +400,17 @@
       let body;
       if (q.type === "tf") {
         body = `<div class="ep-opts"><div>☐ صح</div><div>☐ خطأ</div></div>`;
+      } else if (q.type === "draw") {
+        body = `
+          <div class="ep-draw">
+            <div class="draw-bar"><span>✏️ مكان الرسم</span><button type="button" class="draw-clear" title="مسح الرسم">🧹 مسح</button></div>
+            <canvas class="draw-canvas" aria-label="منطقة الرسم"></canvas>
+          </div>`;
+      } else if (q.type === "essay") {
+        body = `
+          <div class="ep-write-wrap">
+            <div class="ep-write" contenteditable="true" spellcheck="false" data-ph="اكتب إجابتك هنا…"></div>
+          </div>`;
       } else {
         const letters = ["أ", "ب", "ج", "د"];
         body = `<div class="ep-opts">${q.options.map((o, j) => `<div>${letters[j] || "هـ"}) ${escapeHTML(String(o))}</div>`).join("")}</div>`;
@@ -411,7 +422,10 @@
         </div>`;
     }).join("");
 
-    const keyHTML = ex.questions.map((q, i) => `<div><strong>${i + 1}.</strong> ${escapeHTML(String(q.answer))}</div>`).join("");
+    const keyHTML = ex.questions.map((q, i) => {
+      const isModel = q.type === "draw" || q.type === "essay";
+      return `<div><strong>${i + 1}.</strong> ${isModel ? "<em>نموذج:</em> " : ""}${escapeHTML(String(q.answer))}</div>`;
+    }).join("");
 
     $("#examPreview").innerHTML = `
       <div class="exam-paper" id="examPaper">
@@ -432,6 +446,55 @@
         </div>
         <div class="ep-footer">أُنشئ بواسطة يام — منصة ذكاء اصطناعي تعليمية • yam</div>
       </div>`;
+
+    initDrawAreas($("#examPreview"));
+  }
+
+  /* ---------- صناديق الرسم التفاعلية داخل النموذج ---------- */
+  function initDrawAreas(root) {
+    root.querySelectorAll(".ep-draw").forEach((box) => {
+      const cv = box.querySelector(".draw-canvas");
+      if (!cv) return;
+      const w = Math.max(cv.clientWidth || box.clientWidth || 0, 280);
+      const h = Math.max(cv.clientHeight || 0, 120) || 130;
+      cv.width = w;
+      cv.height = h;
+      const ctx = cv.getContext && cv.getContext("2d");
+      if (!ctx) return;
+      ctx.lineWidth = 2.2;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.strokeStyle = "#16224a";
+
+      let drawing = false;
+      const pos = (e) => {
+        const r = cv.getBoundingClientRect();
+        const sx = r.width ? cv.width / r.width : 1;
+        const sy = r.height ? cv.height / r.height : 1;
+        return [(e.clientX - r.left) * sx, (e.clientY - r.top) * sy];
+      };
+      cv.addEventListener("pointerdown", (e) => {
+        drawing = true;
+        if (cv.setPointerCapture && e.pointerId != null) { try { cv.setPointerCapture(e.pointerId); } catch (err) { /* تجاهل */ } }
+        const [x, y] = pos(e);
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        e.preventDefault();
+      });
+      cv.addEventListener("pointermove", (e) => {
+        if (!drawing) return;
+        const [x, y] = pos(e);
+        ctx.lineTo(x, y);
+        ctx.stroke();
+      });
+      const stop = () => { drawing = false; };
+      cv.addEventListener("pointerup", stop);
+      cv.addEventListener("pointercancel", stop);
+      cv.addEventListener("pointerleave", stop);
+
+      const clear = box.querySelector(".draw-clear");
+      if (clear) clear.addEventListener("click", () => ctx.clearRect(0, 0, cv.width, cv.height));
+    });
   }
 
   $("#btnPrint").addEventListener("click", () => {

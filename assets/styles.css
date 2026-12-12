@@ -410,6 +410,66 @@ select { appearance: none; background-image: linear-gradient(45deg, transparent 
 .ak-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0.4rem 1rem; font-size: 0.88rem; color: #3a4568; }
 .ep-footer { margin-top: 1.6rem; text-align: center; color: #8b95bb; font-size: 0.8rem; border-top: 1px solid #dfe4f6; padding-top: 0.8rem; }
 
+/* صندوق الرسم */
+.ep-draw {
+  margin-top: 0.6rem;
+  min-height: 170px;
+  display: flex;
+  flex-direction: column;
+  border: 2px dashed #9fb0e8;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #fbfcff;
+  background-image:
+    linear-gradient(#e9edfb 1px, transparent 1px),
+    linear-gradient(90deg, #e9edfb 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+.draw-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0.3rem 0.7rem;
+  background: #eef1ff;
+  border-bottom: 1px dashed #b9c4ff;
+  color: #5a6690; font-size: 0.78rem; font-weight: 700;
+}
+.draw-clear {
+  background: #fff; border: 1px solid #c3cae4; color: #5a6690;
+  border-radius: 999px; font-size: 0.72rem; font-weight: 700;
+  padding: 0.12rem 0.6rem; cursor: pointer; transition: all 0.15s;
+}
+.draw-clear:hover { border-color: #fb7185; color: #fb7185; }
+.draw-canvas {
+  flex: 1;
+  width: 100%;
+  min-height: 130px;
+  display: block;
+  cursor: crosshair;
+  touch-action: none;
+  background: transparent;
+}
+
+/* سطور الكتابة (مقالي) */
+.ep-write-wrap { margin-top: 0.55rem; }
+.ep-write {
+  min-height: 6.8rem;
+  padding: 0.1rem 0.5rem;
+  font-size: 0.97rem;
+  color: #14203f;
+  line-height: 1.7rem;
+  outline: none;
+  border-radius: 8px;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent calc(1.7rem - 1.4px),
+    #b9c2e0 calc(1.7rem - 1.4px),
+    #b9c2e0 1.7rem
+  );
+  background-attachment: local;
+}
+.ep-write:focus { background-color: #f4f7ff; box-shadow: inset 0 0 0 2px #c3cae4; }
+.ep-write:empty::before { content: attr(data-ph); color: #a7b0d0; pointer-events: none; }
+
 /* ---------- الخطوات ---------- */
 .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
 .step {
@@ -506,6 +566,9 @@ select { appearance: none; background-image: linear-gradient(45deg, transparent 
   }
   .exam-paper { padding: 0; }
   .nav-actions, .chat-input { display: none !important; }
+  .draw-clear { display: none !important; }
+  .ep-write:empty::before { content: "" !important; }
+  .ep-draw { break-inside: avoid; }
   @page { margin: 1.4cm; }
 }
 
